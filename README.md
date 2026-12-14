@@ -34,10 +34,10 @@
 
 ## Experience
 
-**Senior Java Software Engineer** · LeverX International · SAP projects · Remote · 04/2018 – 03/2025
+**Senior Java Software Engineer** · LeverX International · SAP projects · Remote · 04/2018 – Present
 
 <details open>
-<summary><b>SAP Deal Modeling Tool</b> · 2024–2025 · pricing and deal modeling for SAP Account Executives</summary>
+<summary><b>SAP Deal Modeling Tool</b> · 2024 – Present · pricing and deal modeling for SAP Account Executives</summary>
 <br>
 
 **Java backend**
