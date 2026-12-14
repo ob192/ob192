@@ -18,14 +18,18 @@
 
 | Area | Tools |
 |---|---|
-| **Java** | Java 8–25 · Spring Boot · Spring Modulith · Spring Security · Spring Data · Hibernate · Kafka · gRPC · WebSockets · JUnit |
+| **Java** | Java 8–25 · Spring Boot · Spring MVC · Spring Modulith · Spring Data JDBC/JPA · Hibernate · Spring Security · OAuth2 · JWT · Spring Cloud · Resilience4j · Maven · Lombok · MapStruct · Liquibase |
 | **Go** | Gin · GORM · pgx · goroutines · worker pools · gotd · protobuf · Wails · MCP servers |
-| **Python** | FastAPI · Pydantic · asyncio · SQLAlchemy · Alembic · Celery · aiogram · pytest · Polars |
+| **Python** | FastAPI · Pydantic · asyncio · SQLAlchemy · Alembic · Celery · pytest · pandas · NumPy · Polars · aiogram · STOMP and SSE clients |
+| **Architecture** | Event-driven architecture · DDD · Strangler Fig · SAGA · CQRS · Transactional Outbox · idempotent retries · multi-tenant SaaS · decision records |
+| **Messaging & APIs** | Kafka · RabbitMQ · AWS SQS · SAP Event Mesh · REST · OpenAPI · gRPC · Protocol Buffers · WebSockets · Server-Sent Events |
+| **Testing** | JUnit 5 · Mockito · pytest · WireMock · Docker Compose · JaCoCo · Checkstyle · architecture tests · Playwright · Vitest |
 | **Frontend & mobile** | React 19 · TypeScript · Next.js 16 · Tailwind 4 · shadcn/ui · TanStack Query · Expo · React Native |
 | **LLM & agents** | LangChain · LangGraph · LlamaIndex · RAG · tool calling · MCP · LangSmith · Langfuse · Claude Code |
 | **Inference & ML** | vLLM · tensor parallel · KV cache tuning · llama.cpp · Ollama · Qwen3 · AWQ · GGUF · LoRA/QLoRA · Whisper · PyTorch · XGBoost · MLflow |
-| **Data** | PostgreSQL · SAP HANA Cloud · Redis · Kafka · RabbitMQ · MongoDB · pgvector · Qdrant · Elasticsearch |
-| **Cloud & DevOps** | AWS · SAP BTP · Docker · Kubernetes · Helm · Terraform · GitHub Actions · Coolify · Vercel · Grafana |
+| **Data** | PostgreSQL · SAP HANA Cloud (Vector Engine) · MySQL · MongoDB · Redis · Caffeine · pgvector · Qdrant · Elasticsearch |
+| **Cloud & DevOps** | AWS (EC2, S3, SQS, Lambda, RDS) · SAP BTP Cloud Foundry · Docker · Kubernetes · Helm · Terraform · GitHub Actions · Jenkins · Coolify · Vercel |
+| **Observability** | Jaeger · ELK · Dynatrace · Grafana · Prometheus · alerting · root-cause analysis |
 | **Growth** | Meta Ads · Google Ads · TikTok Ads · Meta CAPI · GTM · GA4 · Merchant Center · Keitaro |
 
 ## Experience
@@ -36,12 +40,26 @@
 <summary><b>SAP Deal Modeling Tool</b> · 2024–2025 · pricing and deal modeling for SAP Account Executives</summary>
 <br>
 
-- Java and Spring Boot services with real-time multi-user collaboration over WebSockets and SAP Harmony (CPQ) integration.
-- Moved the backend from microservices to **Spring Modulith**, cutting p95 latency with in-process events.
-- SAP Joule agents in Python with **LangChain** and **LangGraph** on async FastAPI, RAG over pgvector.
-- Golden dataset and LLM-as-judge evals in LangSmith, run in CI on every prompt or tool change.
+**Java backend**
 
-`Java 25` `Spring Boot 3.5` `Spring Modulith` `SAP HANA Cloud` `Redis` `FastAPI` `LangGraph` `pgvector` `React`
+- In charge of backend architecture decisions: led the move from a legacy monolith through microservices to **Spring Modulith** with the Strangler Fig pattern, module boundaries enforced by architecture tests, trade-offs written down as decision records.
+- Designed the **event-driven architecture** on SAP Event Mesh and domain events, then replaced HTTP and Event Mesh calls between modules with in-process events, which cut p95 latency.
+- Real-time multi-user collaboration over **WebSockets** with optimistic concurrency control; an immutable deal snapshot store serialized with **Protocol Buffers**, plus a domain event log for audit and analytics.
+- CPQ 1 and CPQ 2 export modules with SSE progress, CPQ quote import, deal transfer, unified deal search with soft delete and caching, Excel rendering, and a Home Screen read model built on domain events.
+- **Resilience4j** circuit breakers and idempotent retries with backoff, so degraded upstream SAP systems stopped causing cascading failures.
+- **Spring Security** with **OAuth2**, centralized admin access control; **Redis** and **Caffeine** caching; Spring Data JDBC, JPA and **Liquibase**; DDD aggregates and invariants.
+- Migrated the platform from **Java 11 to Java 25**; JUnit 5 and Mockito tests with JaCoCo and Checkstyle in the Maven build.
+
+**Python & AI**
+
+- Built the Python system-test framework from scratch: **37 scenarios, about 160 pytest tests** against the real backend in Docker Compose, with WireMock stubs for every downstream system, real Redis and SAP HANA, and Python clients for STOMP over WebSocket and SSE. Any failing test fails the GitHub Actions build.
+- **SAP Joule** integration through Python agents in **LangChain** and **LangGraph**, so account executives work with deal data in natural language.
+- **FastAPI** services that expose deal and pricing capabilities as AI-callable tools, with Pydantic contracts and async handling.
+- **RAG** on the SAP HANA Cloud Vector Engine, so the agents answer from the platform's own deal and pricing data; golden-dataset and LLM-as-judge evals in LangSmith, run in CI.
+
+**Frontend:** 21 commits in the deal-modeling UI (Quick Import from CPQ, Excel export with warnings, cart copy and paste) on React 18, TypeScript, SAP UI5 Web Components, TanStack Query and Virtual, ReactGrid and Jotai.
+
+`Java 25` `Spring Boot 3.5` `Spring Modulith` `Resilience4j` `SAP HANA Cloud` `SAP Event Mesh` `Redis` `Liquibase` `Terraform` `Python` `FastAPI` `pytest` `LangGraph` `React`
 </details>
 
 <details>
@@ -50,7 +68,8 @@
 
 - Spring Boot microservices across **500+ tenants**, Kafka with the transactional outbox, WebSocket updates over 20+ services.
 - Job duration and arrival time models (scikit-learn, XGBoost, LightGBM) tracked in MLflow.
-- Plugin compilation ~90% faster; MTTR down ~60% with Jaeger and ELK; ~90% E2E coverage.
+- **Python** E2E suites in pytest across several microservices, about 90% coverage, gating production deployments on Kubernetes and Helm.
+- Plugin compilation ~90% faster; MTTR down ~60% with Jaeger tracing, structured ELK logging and alerting.
 
 `Java 17` `Spring Boot` `Kafka` `PostgreSQL` `Kubernetes` `Helm` `Terraform` `Jaeger` `ELK` `MLflow`
 </details>
@@ -95,7 +114,7 @@ Client systems and products built end to end, from database schema to app store 
 | [**Red Auto**](https://www.redauto-school.net) | Driving school: marketing site, [theory tests](https://tests.redauto-school.net) with 2,342 questions, lesson booking | Go · Gin · Next.js 16 · Expo · Supabase |
 | [**Boostin CRM**](https://app.boostin-crm.com) | Salon CRM and online booking: 3-second booking, public page per salon, monthly billing via monobank | Go · Next.js 16 · Expo · OpenAPI · Playwright |
 | **Telegram sales automation** | Thousands of accounts over MTProto: lead collection, AI replies, follow-ups, on local Qwen3 | Go · gotd · MCP · vLLM |
-| **Promtheon** | AI workspace: routing across 40+ model providers, RAG, LangGraph agents, voice | FastAPI · Go · LlamaIndex · Qdrant |
+| **Promtheon** | AI workspace: Python FastAPI backend and a Go routing layer across 40+ model providers, LangGraph agents, RAG moved from Qdrant to pgvector inside PostgreSQL to cut cost | FastAPI · Pydantic · Go · LangGraph · pgvector |
 | **Comics translation** | EN, ES, KO, JA into Ukrainian with local-GPU OCR and inpainting, Claude Code agent as translator | Python · MCP · LaMa |
 | **Adaptive learning engine** | Knowledge tracing and study plans for NMT exam preparation | Go · gRPC · PyTorch · Next.js |
 | **More** | Boat rental booking, studio booking bot, paid course with Telegram access, bot hosting platform, MCP servers | Go · Python · aiogram · Next.js |
