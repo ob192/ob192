@@ -16,7 +16,7 @@
 
 ## Tech skills
 
-| | |
+| Area | Tools |
 |---|---|
 | **Java** | Java 8–25 · Spring Boot · Spring Modulith · Spring Security · Spring Data · Hibernate · Kafka · gRPC · WebSockets · JUnit |
 | **Go** | Gin · GORM · pgx · goroutines · worker pools · gotd · protobuf · Wails · MCP servers |
